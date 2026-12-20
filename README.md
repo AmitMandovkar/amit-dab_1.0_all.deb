@@ -62,7 +62,6 @@ Operating locally on `127.0.0.1#8053`, it intercepts domain lookups and neutrali
 ═════════════════════════════════════════════════════════════════
 ```
 
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -79,8 +78,6 @@ Security, transparency, and user safety are fundamental to this project:
   dpkg-deb -R amit-dab_1.0_all.deb ./extracted_pkg/
   ```
 
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
-
 ---
 
 ## ⚡ Core Architecture & Speed Engine
@@ -91,8 +88,6 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 2. **Parallel Upstream Racing:** Uncached queries are dispatched simultaneously to three randomized high-speed Anycast upstream DNS servers. The fastest response is accepted immediately, discarding slower redundant replies.
 3. **Autonomous Domain Prefetching:** High-frequency endpoints (search engines, major CDNs, operating system services) are proactively refreshed upon daemon startup to ensure instant cache hits.
 4. **Multi-Threaded Concurrency:** Powered by Python's `concurrent.futures.ThreadPoolExecutor` with up to 50 concurrent worker threads, preventing connection bottlenecks during heavy multi-tab browsing.
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -129,8 +124,6 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 | **[9]** | Live multi-server latency benchmark to discover the fastest DNS for your ISP |
 | **[10]** | Real-time ANSI colored query monitor (BLOCK / ALLOW / CACHE) |
 
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
-
 ---
 
 ## 🛡️ What It Blocks
@@ -143,8 +136,6 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 | **OS Telemetry** | Diagnostic tracking from Android, Windows, iOS, and OEM skins |
 | **IoT & Smart TV Trackers** | Background metrics on Samsung, Roku, LG, Sony, and Xiaomi Smart TVs |
 | **Cryptojacking** | Unauthorized browser-based mining scripts and WebSockets |
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -198,8 +189,6 @@ dpkg -i ./amit-dab_1.0_all.deb
 amit-dab
 ```
 
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
-
 ---
 
 ## 🎮 How To Use
@@ -225,8 +214,6 @@ Android Settings > Network & Internet > Private DNS > Select 'Private DNS provid
 dns.adguard.com  (or  family.cloudflare-dns.com)
 ```
 *Comprehensive configuration guides for various Android skins are documented in menu option **[13]**.*
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -257,8 +244,6 @@ MAX_WORKERS=50
 DNS_BIND_PORT=8053
 ```
 
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
-
 ---
 
 ## 🔒 Privacy Policy
@@ -266,8 +251,6 @@ DNS_BIND_PORT=8053
 - **Local Processing:** All domain resolution and filtering occurs strictly on your device inside Termux at `127.0.0.1`.
 - **Zero Data Collection:** No query records, IP addresses, or hardware signatures are collected, stored, or phoned home.
 - **Direct Upstream Queries:** Uncached queries are forwarded directly to standard recursive DNS providers (Google, Cloudflare, Quad9, OpenDNS) with no third-party proxy intercepting traffic.
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -361,8 +344,6 @@ DNS_BIND_PORT=8053
 | **Alternate DNS** | `76.76.19.19` | — |
 | **Verisign Public DNS** | `64.6.64.6` | — |
 
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
-
 ---
 
 ## ⚠️ Disclaimer
@@ -371,8 +352,6 @@ DNS_BIND_PORT=8053
 2. **First-Party Ads:** DNS sinkholes cannot inspect encrypted HTTPS payload data. Advertisements served directly from the same domain as primary media (such as YouTube in-stream video advertisements) cannot be blocked via DNS without breaking playback functionality.
 3. **Application Compatibility:** Certain modern applications may fail to initialize if telemetry endpoints are unreachable. Users should utilize the built-in Whitelist management tool (`amit-dab` -> Option `[5]`) to unblock necessary service domains.
 4. **Warranty Notice:** This software is provided **"AS IS"**, without warranty of any kind, express or implied. The author assumes no responsibility for network misconfiguration or operational interruptions.
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -401,8 +380,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
@@ -439,8 +416,6 @@ If the output answers with `0.0.0.0`, the sinkhole is working as intended.
 
 **Q: How can I update the local blocklist?**  
 A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and reload rules from all 86 upstream sources automatically.
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
