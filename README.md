@@ -11,20 +11,6 @@
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=18&duration=3000&pause=1000&color=00FF9D&center=true&vCenter=true&width=800&lines=500%2C000%2B+Verified+Unique+Domains;86+Trusted+Global+Blocklists;13+Anycast+DNS+Proxies;15%2C000+Entries+LRU+Cache;100%25+Open+Source+%7C+Privacy-First" alt="Typing SVG" />
 </p>
 
-<p align="center">
-  <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb"><img src="https://img.shields.io/badge/Version-1.0-blue?style=for-the-badge&logo=tag&logoColor=white" alt="Version"/></a>
-  
-<p align="center">
-  <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/stargazers"><img src="https://img.shields.io/github/stars/AmitMandovkar/amit-dab_1.0_all.deb?style=social" alt="Stars"/></a>
-  <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/network/members"><img src="https://img.shields.io/github/forks/AmitMandovkar/amit-dab_1.0_all.deb?style=social" alt="Forks"/></a>
-  <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/watchers"><img src="https://img.shields.io/github/watchers/AmitMandovkar/amit-dab_1.0_all.deb?style=social" alt="Watchers"/></a>
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=AmitMandovkar.amit-dab_1.0_all.deb" alt="Visitors"/>
-</p>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,bash,linux,android,git,github" alt="Tech Stack"/>
-</p>
-
 </div>
 
 ---
