@@ -187,12 +187,6 @@ Launch the interactive control terminal at any time by running:
 amit-dab
 ```
 
-### Quick Navigation
-1. Press **`1`** to start the local DNS daemon on `127.0.0.1#8053`.
-2. Press **`4`** to download and aggregate the latest rules from all 86 global blocklists.
-3. Press **`8`** to run a local loopback diagnostic to verify that advertisement domains resolve to `0.0.0.0`.
-4. Press **`9`** to benchmark upstream latency across all 13 integrated Anycast providers.
-
 ### System-Wide Android Integration
 Because Android enforces process-level security boundaries, background applications in non-root Termux cannot rebind standard port 53 globally without a local VPN loop or root access.
 
