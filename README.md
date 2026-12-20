@@ -415,13 +415,6 @@ A: No. It operates on an unprivileged high port (`8053`) entirely within user sp
 **Q: Does running this tool drain phone battery?**<br>
 A: No. Unlike local VPN-based blocking applications which constantly process all device IP traffic through a virtual network interface, `amit-dab` is an event-driven Python daemon that remains idle between DNS queries.
 
-**Q: How do I verify that the service is actively intercepting?**<br>
-A: Run `amit-dab`, press `[8]` for automated diagnostics, or execute this command in a separate Termux session:
-
-```bash
-dig @127.0.0.1 -p 8053 doubleclick.net
-```
-
 If the output answers with `0.0.0.0`, the sinkhole is working as intended.
 
 **Q: How can I update the local blocklist?**<br>
