@@ -402,7 +402,7 @@ SOFTWARE.
 
 <p align="center">
   <a href="https://github.com/AmitMandovkar"><img src="https://img.shields.io/badge/GitHub-AmitMandovkar-black?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-  <img src="https://img.shields.io/badge/Made_in-Maharashtra,_India-orange?style=for-the-badge" alt="India"/>
+  <img src="https://img.shields.io/badge/Made_in-Madhya Pradesh,_India-orange?style=for-the-badge" alt="India"/>
 </p>
 
 ---
