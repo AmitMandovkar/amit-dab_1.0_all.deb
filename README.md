@@ -71,12 +71,6 @@ Security, transparency, and user safety are fundamental to this project:
 - **100% Open Source:** Both the Bash launcher (`/data/data/com.termux/files/usr/bin/amit-dab`) and the core Python daemon (`server.py`) are unminified, plain-text scripts.
 - **Strict Localhost Binding:** The service binds exclusively to loopback address `127.0.0.1`. It is physically unreachable from external networks, cellular gateways, or local Wi-Fi peers.
 - **Zero Telemetry:** No user traffic, domain queries, device specs, or telemetry records are collected, stored, or transmitted to any remote server.
-- **Independent Package Audit:** You can inspect the complete contents of the package directly in Termux before installing:
-
-  ```bash
-  dpkg-deb -c amit-dab_1.0_all.deb
-  dpkg-deb -R amit-dab_1.0_all.deb ./extracted_pkg/
-  ```
 
 ---
 
