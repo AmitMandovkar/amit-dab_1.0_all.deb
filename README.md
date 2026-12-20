@@ -1,420 +1,412 @@
 <div align="center">
 
 # 🛡️ DNS AD BLOCKER - ULTIMATE EDITION ⚡
-### 🚀 Block 500,000+ Ads | 90% Faster Browsing | Built for Termux | No Root
+### High-Performance DNS Sinkhole & Network Accelerator Built for Termux (No Root Required)
 
-> ❤️ Created by **Amit Mandovkar** | 💯 100% Free Forever | 🔓 Open Source | 🔒 Safe & Private | ✅ Verified Code
+> Created by **Amit Mandovkar** | Open Source | MIT License | Privacy-First Architecture
 
 </div>
 
 ---
+
 ## 📑 Table of Contents
 
-> 🌟 Overview • ✅ Why Trust • ✨ Full Features • ⚡ Speed Technology • 🛡️ Blocking • 📦 Installation • 🎮 How To Use • ⚙️ Files • 🔒 Privacy • 🙏 Credits • ⚠️ Disclaimer • 📄 License • 👨‍💻 Author
+- [Overview](#-overview)
+- [Trust & Verification](#-trust--verification)
+- [Core Architecture & Speed Engine](#-core-architecture--speed-engine)
+- [Comprehensive Features](#-comprehensive-features)
+- [What It Blocks](#-what-it-blocks)
+- [Installation for Termux](#-installation-for-termux)
+  - [Method 1: One-Line Git Installation (Recommended)](#method-1-one-line-git-installation-recommended-)
+  - [Method 2: Direct Binary Download (No Git Required)](#method-2-direct-binary-download-no-git-required)
+  - [Method 3: GitHub Releases Direct Download](#method-3-github-releases-direct-download)
+  - [Method 4: Step-by-Step Manual Setup](#method-4-step-by-step-manual-setup)
+- [How To Use](#-how-to-use)
+- [Directory Structure & Configuration](#-directory-structure--configuration)
+- [Privacy Policy](#-privacy-policy)
+- [Third-Party Sources & Attribution](#-third-party-sources--attribution)
+- [Disclaimer](#-disclaimer)
+- [License](#-license)
+- [Author & Contact](#-author--contact)
+- [Frequently Asked Questions](#-frequently-asked-questions)
 
 ---
+
 ## 🌟 Overview
 
-**DNS Ad Blocker - Ultimate Edition** is a lightweight Python-based Local DNS Server specially built for **Termux**.
+**DNS Ad Blocker - Ultimate Edition** (`amit-dab`) is a lightweight, multithreaded local DNS sinkhole and proxy accelerator engineered natively for the **Termux** environment on Android.
 
-It runs on `127.0.0.1#8053` and blocks **Ads, Trackers, and Malware** at the DNS level. Its **Smart Cache Engine** also makes your internet super-fast.
-
-> ✅ No VPN | ✅ No Battery Drain | ✅ No Root Required | ✅ Fully Transparent Code
+Operating locally on `127.0.0.1#8053`, it intercepts domain lookups and neutralizes advertisements, analytics telemetry, spyware, phishing domains, and crypto-miners before outbound requests leave your device. With an integrated Least-Recently-Used (LRU) cache engine and multi-upstream parallel query routing, it actively reduces network latency and speeds up everyday web browsing.
 
 ```text
-═══════════════════════════════════════════════
-   🛡️ DNS AD BLOCKER - ULTIMATE EDITION ⚡
-═══════════════════════════════════════════════
-   📍 Address    : 127.0.0.1
-   🔌 Port       : 8053
-   🚫 Blocking   : 500,000+ domains
-   🗄️ Cache Size : 15,000 entries
-   🌐 Proxies    : 13 Fast Servers
-   📚 Sources    : 86 Blocklists
-═══════════════════════════════════════════════
-   ⚡ Speed Boost  : ENABLED
-   🗄️ DNS Cache    : ENABLED
-   🔄 Parallel DNS : ENABLED
-   📦 Prefetch     : ENABLED
-═══════════════════════════════════════════════
+═════════════════════════════════════════════════════════════════
+             🛡️ DNS AD BLOCKER - ULTIMATE EDITION ⚡
+═════════════════════════════════════════════════════════════════
+   📍 Bind Address : 127.0.0.1
+   🔌 Service Port : 8053 (Configurable)
+   🚫 Active Rules : 500,000+ Verified Unique Domains
+   🗄️ Cache Size   : 15,000 Entries (7200s Dynamic TTL)
+   🌐 Upstreams    : 13 Anycast DNS Proxies
+   📚 Rule Sources : 86 Trusted Global Blocklists
+═════════════════════════════════════════════════════════════════
+   ⚡ Latency Reduction : Multi-Threaded Parallel Racing
+   🗄️ In-Memory Cache   : High-Hit-Rate LRU Algorithm
+   🔄 Fallback Routing  : Zero-Timeout Auto-Failover
+   📦 Smart Prefetch    : Autonomous Background Resolution
+═════════════════════════════════════════════════════════════════
 ```
 
 ---
-## ✅ Why You Can Trust This Project
 
-> 🔍 **100% Open Source:** Full bash + python code is public. Audit it yourself.
->
-> 🚫 **Zero Data Collection:** No tracking, no analytics, no phone-home.
->
-> 🏠 **Works Offline on Localhost:** All filtering happens on `127.0.0.1` inside your device.
->
-> 🔓 **No Root, No VPN, No Special Permission:** Only uses internet for downloading public blocklists.
->
-> 📝 **Verifiable Logs:** Every query is saved in `~/dns-adblocker/dns.log` for you to check.
->
-> ⚖️ **Clean Legal:** MIT Licensed, all third-party sources credited below, no trademark violation.
+## ✅ Trust & Verification
 
-**🔎 How to Verify Before Installing:**
-1. Open the `.deb` / `.sh` file and read the code.
-2. Check `get_blocklist_sources()` - only famous public URLs are used.
-3. Check `server.py` - it only binds to `127.0.0.1`, no data is sent anywhere.
+Security, transparency, and user safety are fundamental to this project:
+
+- **100% Open Source:** Both the Bash launcher (`/data/data/com.termux/files/usr/bin/amit-dab`) and the core Python daemon (`server.py`) are unminified, plain-text scripts.
+- **Strict Localhost Binding:** The service binds exclusively to loopback address `127.0.0.1`. It is physically unreachable from external networks, cellular gateways, or local Wi-Fi peers.
+- **Zero Telemetry:** No user traffic, domain queries, device specs, or telemetry records are collected, stored, or transmitted to any remote server.
+- **Independent Package Audit:** You can inspect the complete contents of the package directly in Termux before installing:
+  ```bash
+  dpkg-deb -c amit-dab_1.0_all.deb
+  dpkg-deb -R amit-dab_1.0_all.deb ./extracted_pkg/
+  ```
 
 ---
-## ✨ Full Features
 
-### 🛡️ 1. Ad Blocking Power
-| Icon | Feature | Details |
-| :---: | :--- | :--- |
-| 🚫 | **500,000+ Domains** | Auto-cleaned unique list |
-| 📚 | **86 Sources** | Auto-download with smart parser |
-| 📢 | **Ads & Popups** | Blocks DoubleClick, AdService, Banners |
-| 👁️ | **Trackers** | Blocks Analytics, Telemetry, Pixels |
-| 🦠 | **Malware & Phishing** | Blocks Virus, Ransomware, Scams |
-| ⛏️ | **Crypto Miners** | Blocks hidden mining scripts |
-| 📺 | **Smart TV** | Blocks Samsung, LG, Roku, Mi, Sony |
-| 📱 | **Mobile Spyware** | Blocks Android telemetry |
-| ➕ | **Custom Block** | Add your own domains |
-| ✔️ | **Whitelist** | Unblock any site in 1-click |
+## ⚡ Core Architecture & Speed Engine
 
-### ⚡ 2. Speed Boost Engine
-| Icon | Feature | Details |
-| :---: | :--- | :--- |
-| 🗄️ | **15,000 Cache** | LRU Cache + 7200s TTL |
-| 🔄 | **Parallel Query** | Queries 3 servers simultaneously |
-| 🌐 | **13 DNS Proxies** | Google, Cloudflare, Quad9 & more |
-| 🧠 | **Smart Selection** | Auto-selects fastest server |
-| 📦 | **Prefetch** | Preloads Google, YouTube & popular sites |
-| 🧵 | **50 Threads** | Smooth performance under heavy load |
+Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates lookups through four primary mechanisms:
 
-### 🔧 3. Termux Tool Features
-| Icon | Menu | Purpose |
-| :---: | :--- | :--- |
-| ▶️ | **Start / Stop** | Auto-run in background + PID manager |
-| ◉ | **Status** | Memory, Uptime, Port checker |
-| ↻ | **Update** | Full update from 86 URLs |
-| ✓ | **Test** | Response + Blocking + Cache test |
-| ⚡ | **Speed Test** | Live test of 8 DNS servers 🟢🟡🔴 |
-| 📊 | **Stats & Logs** | Colored BLOCK / ALLOW / CACHE logs |
-| 📱 | **Device Guide** | Full device setup tutorial |
-| ⚙️ | **Auto Setup** | 1-click install for Python, curl, wget |
-| 🔧 | **Configure** | Port changer + reset options |
+1. **In-Memory LRU Cache Engine:** Repeated queries for cached records resolve locally in approximately **1ms to 2ms**, completely bypassing cellular and Wi-Fi latency.
+2. **Parallel Upstream Racing:** Uncached queries are dispatched simultaneously to three randomized high-speed Anycast upstream DNS servers. The fastest response is accepted immediately, discarding slower redundant replies.
+3. **Autonomous Domain Prefetching:** High-frequency endpoints (search engines, major CDNs, operating system services) are proactively refreshed upon daemon startup to ensure instant cache hits.
+4. **Multi-Threaded Concurrency:** Powered by Python's `concurrent.futures.ThreadPoolExecutor` with up to 50 concurrent worker threads, preventing connection bottlenecks during heavy multi-tab browsing.
 
 ---
-## ⚡ Speed Boost Technology
 
-> Standard DNS is slow. This tool is 4x faster:
+## ✨ Comprehensive Features
 
-**1. 🗄️ CACHING**
-> First visit loads in 100ms, second visit loads in just 2ms from cache.
+### 🛡️ 1. Filtering & Threat Protection
+| Feature | Technical Specification |
+| :--- | :--- |
+| **Active Ruleset** | 500,000+ deduplicated, normalized hostnames |
+| **Upstream Curators** | 86 verified public domain lists aggregated on-demand |
+| **Commercial Ads** | Blocks display networks, popups, video ads, and banner delivery servers |
+| **Telemetry Protection** | Neutralizes tracking endpoints on Android, Windows, Samsung, Xiaomi, and Smart TVs |
+| **Threat Defense** | Restricts command-and-control (C2) servers, botnets, malware, and phishing portals |
+| **Crypto-Mining Shield** | Blocks in-browser JavaScript miners and unauthorized WebSockets |
+| **Custom Rules** | User-managed `/whitelist.txt` and `/blocklist.txt` with instantaneous reload |
 
-**2. 🔄 PARALLEL DNS**
-> One query is sent to `8.8.8.8`, `1.1.1.1`, and `9.9.9.9` at the same time. The fastest response is used instantly.
+### ⚡ 2. Network Performance Specs
+| Component | Metric |
+| :--- | :--- |
+| **Local Cache** | 15,000 entries managed with Least-Recently-Used (LRU) eviction |
+| **Cache TTL** | 7,200 seconds dynamic default (customizable via configuration) |
+| **Upstream Proxies** | 13 Anycast endpoints (Cloudflare, Google, Quad9, AdGuard, OpenDNS, CleanBrowsing, Verisign) |
+| **Thread Capacity** | 50 persistent parallel workers |
+| **Port Allocation** | Unprivileged port `8053` default (no root privileges needed) |
 
-**3. 📦 PREFETCH**
-> On startup, 16 popular websites are cached in the background automatically.
-
-**4. 🧠 SMART ROUTING**
-> The code tracks the speed of every server and always uses the Top-3 fastest servers.
+### 🔧 3. Terminal Control Interface
+| Command Option | Functionality |
+| :---: | :--- |
+| **[1] / [2]** | Start / Stop background daemon with PID state management |
+| **[3]** | Check operational status, memory consumption, port status, and active uptime |
+| **[4]** | Perform full live update and normalization from all 86 list sources |
+| **[5] / [6]** | Whitelist or block custom hostnames instantly |
+| **[8]** | Execute automated resolution diagnostics (verifies block response and cache speed) |
+| **[9]** | Live multi-server latency benchmark to discover the fastest DNS for your ISP |
+| **[10]** | Real-time ANSI colored query monitor (BLOCK / ALLOW / CACHE) |
 
 ---
+
 ## 🛡️ What It Blocks
 
-| ✅ Blocked | ✅ Blocked |
+| Category | Typical Blocked Targets |
 | :--- | :--- |
-| 📢 Ads, Banners, Popups | 👁️ Tracking, Analytics, Telemetry |
-| 🦠 Malware, Virus, Phishing, Ransomware | 💰 Scam, Fraud, Spam, Gambling |
-| ⛏️ Crypto Mining Scripts | 📺 Smart TV Telemetry |
-| 📱 Windows Spy, Mobile Spyware | 👥 Social Media Trackers |
+| **Advertising** | Banner networks, programmatic ad brokers, tracking scripts, ad-delivery APIs |
+| **Behavioral Trackers** | Analytics beacons, tracking pixels, user session loggers |
+| **Malicious Endpoints** | Ransomware distributors, credential harvesting portals, scam sites |
+| **OS Telemetry** | Diagnostic tracking from Android, Windows, iOS, and OEM skins |
+| **IoT & Smart TV Trackers** | Background metrics on Samsung, Roku, LG, Sony, and Xiaomi Smart TVs |
+| **Cryptojacking** | Unauthorized browser-based mining scripts and WebSockets |
 
 ---
-## 📦 1-Click Installation For Termux
 
-### 🚀 Method 1: 1-Line Install With GitHub Link (Recommended ⭐)
+## 📦 Installation for Termux
 
-> Just copy-paste this single command in Termux. It will clone, install and run automatically:
+Choose any of the verified methods below. Every method uses the native Debian package manager (`dpkg -i`), preventing Termux repository errors.
+
+### Method 1: One-Line Git Installation (Recommended ⭐)
+
+This command installs core prerequisites, clones the verified repository, installs the `.deb` package via `dpkg`, and launches the program:
 
 ```bash
-pkg install git curl -y && rm -rf amit-dab && git clone https://github.com/AmitMandovkar/amit-dab_1.0_all.deb.git amit-dab && cd amit-dab && apt install ./*.deb -y && amit-dab
+pkg update -y && pkg install git python curl dnsutils -y && rm -rf amit-dab && git clone https://github.com/AmitMandovkar/amit-dab_1.0_all.deb.git amit-dab && cd amit-dab && dpkg -i ./amit-dab_1.0_all.deb && amit-dab
 ```
 
-> ✅ What this does:
-> 📥 Clone repo > 📦 Auto-install `.deb` > ▶️ Start tool `amit-dab`
->
-> 📁 Git Clone Link: `https://github.com/AmitMandovkar/amit-dab_1.0_all.deb.git`
+### Method 2: Direct Binary Download (No Git Required)
 
-### ⚡ Method 2: Direct Download Without Git (No Git Needed)
-
-> If you don't want to use git, paste this:
+This method fetches the binary package with verified HTTP status checks (`-f` flag) across branch names and installs it cleanly:
 
 ```bash
-pkg install curl -y && curl -sL "https://raw.githubusercontent.com/AmitMandovkar/amit-dab_1.0_all.deb/main/amit-dab_1.0_all.deb" -o amit-dab.deb || curl -sL "https://raw.githubusercontent.com/AmitMandovkar/amit-dab_1.0_all.deb/master/amit-dab_1.0_all.deb" -o amit-dab.deb && apt install ./amit-dab.deb -y && rm amit-dab.deb && amit-dab
+pkg update -y && pkg install curl python dnsutils -y && (curl -f -sL "https://raw.githubusercontent.com/AmitMandovkar/amit-dab_1.0_all.deb/main/amit-dab_1.0_all.deb" -o amit-dab.deb || curl -f -sL "https://raw.githubusercontent.com/AmitMandovkar/amit-dab_1.0_all.deb/master/amit-dab_1.0_all.deb" -o amit-dab.deb) && dpkg -i ./amit-dab.deb && rm -f ./amit-dab.deb && amit-dab
 ```
 
-### 📋 Method 3: Universal Copy-Paste Link Method (Super Easy)
+### Method 3: GitHub Releases Direct Download
 
-> Copy link from Releases page and install:
+If you prefer installing from a specific GitHub Release tag:
 
 ```bash
-curl -sL "PASTE_LINK_HERE" -o pkg.deb && apt install ./pkg.deb -y && rm pkg.deb
+pkg update -y && pkg install curl python dnsutils -y && curl -f -sL "https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/releases/latest/download/amit-dab_1.0_all.deb" -o amit-dab.deb && dpkg -i ./amit-dab.deb && rm -f ./amit-dab.deb && amit-dab
 ```
 
-**🔗 How to get link:**
-> 1. Go to: `https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/releases`
-> 2. Long-press on `amit-dab_1.0_all.deb` and Copy Link
-> 3. Replace `PASTE_LINK_HERE` above and run
-
-To run after installation:
-```bash
-amit-dab
-```
-
-### 📥 Method 4: Manual Step-by-Step
+### Method 4: Step-by-Step Manual Setup
 
 ```bash
+# 1. Update Termux package repositories
 pkg update -y
-pkg install python curl wget dnsutils git -y
+
+# 2. Install runtime dependencies
+pkg install git python curl wget dnsutils -y
+
+# 3. Clone the official repository
 git clone https://github.com/AmitMandovkar/amit-dab_1.0_all.deb.git amit-dab
+
+# 4. Navigate into the cloned directory
 cd amit-dab
-apt install ./*.deb -y
+
+# 5. Install the package using dpkg
+dpkg -i ./amit-dab_1.0_all.deb
+
+# 6. Launch the control center
 amit-dab
 ```
 
-| 📁 Info | 📝 Details |
-| :--- | :--- |
-| 🌐 Repository Page | `https://github.com/AmitMandovkar/amit-dab_1.0_all.deb` |
-| 🔗 Clone URL | `https://github.com/AmitMandovkar/amit-dab_1.0_all.deb.git` |
-| 📦 Package | `amit-dab_1.0_all.deb` |
-| ▶️ Run Command | `amit-dab` |
-
 ---
+
 ## 🎮 How To Use
 
-| Press | Action | Details |
-| :---: | :--- | :--- |
-| **[1]** | ▶️ Start Server | Starts server on `127.0.0.1#8053` |
-| **[4]** | ↻ Update Blocklist | Full update for latest protection |
-| **[8]** | ✓ Test Server | Verify `ads.google.com` is blocked |
-| **[9]** | ⚡ Speed Test | Find the fastest DNS for you |
-| **[5]/[6]** | ➕ Custom | Whitelist or Block any custom site |
+Launch the interactive control terminal at any time by running:
 
-### 📱 For Full Device Ad Blocking (All Apps):
-> ⚠️ Due to Android restrictions, the Termux server works only inside Termux. For system-wide blocking:
-> 
-> Set `Settings > Network > Private DNS > dns.adguard.com`
-> 
-> Full guide is available in Option **[13]** of the tool.
-
----
-## ⚙️ Files & Configuration
-
-The tool creates these files in `~/dns-adblocker/`:
-
-| 📁 File | 📝 Purpose |
-| :--- | :--- |
-| `blocklist.txt` | 500K+ blocked domains |
-| `whitelist.txt` | Your allowed websites |
-| `dns.log` | Live query logs |
-| `server.py` | Auto-generated Python server |
-| `config.txt` | Cache & speed settings |
-| `server.pid` | Running process ID |
-
-**⚙️ Default Config:**
-```text
-CACHE_ENABLED=true
-CACHE_TTL=3600
-PARALLEL_QUERIES=true
-SPEED_BOOST=true
-PREFETCH=true
+```bash
+amit-dab
 ```
 
-**🖥️ Requirements:**
-> 📱 Termux App | 🐍 Python 3 | 🌐 Internet on first run | 💾 50MB Storage | 🔓 No Root
+### Quick Navigation
+1. Press **`1`** to start the local DNS daemon on `127.0.0.1#8053`.
+2. Press **`4`** to download and aggregate the latest rules from all 86 global blocklists.
+3. Press **`8`** to run a local loopback diagnostic to verify that advertisement domains resolve to `0.0.0.0`.
+4. Press **`9`** to benchmark upstream latency across all 13 integrated Anycast providers.
+
+### System-Wide Android Integration
+Because Android enforces process-level security boundaries, background applications in non-root Termux cannot rebind standard port 53 globally without a local VPN loop or root access.
+
+For full-device protection across all installed Android applications:
+```text
+Android Settings > Network & Internet > Private DNS > Select 'Private DNS provider hostname':
+dns.adguard.com  (or  family.cloudflare-dns.com)
+```
+*Comprehensive configuration guides for various Android skins are documented in menu option **[13]**.*
 
 ---
-## 🔒 Privacy & Trust - 100% Safe
 
-> 🔍 **100% Open Source:** Complete code is public, nothing is hidden.
-> 
-> 🚫 **Zero Data Collection:** We do not collect, store, or send your data.
-> 
-> 🏠 **100% Local:** All filtering happens on your device at `127.0.0.1`.
-> 
-> 👤 **No Account:** No Login, No Signup required.
-> 
-> 📝 **Transparent Logs:** Check everything yourself in `dns.log`.
+## ⚙️ Directory Structure & Configuration
 
-<div align="center">
+The package manages configuration, rulesets, and log outputs inside `~/dns-adblocker/`:
 
-### 🛡️ Your browsing stays 100% private.
+```text
+$HOME/dns-adblocker/
+├── blocklist.txt      # Normalized master list of 500,000+ filtered domains
+├── whitelist.txt      # User-defined allowlist (overrides sinkhole rules)
+├── dns.log            # Operational event and query audit log
+├── server.py          # Multithreaded Python DNS engine
+├── config.txt         # Runtime engine parameters
+└── server.pid         # Active daemon process ID
+```
 
-</div>
+### Default Parameters (`config.txt`)
+```text
+CACHE_ENABLED=true
+CACHE_TTL=7200
+CACHE_MAX_ENTRIES=15000
+PARALLEL_QUERIES=true
+PARALLEL_SERVER_COUNT=3
+SPEED_BOOST=true
+PREFETCH=true
+MAX_WORKERS=50
+DNS_BIND_PORT=8053
+```
 
 ---
-## 🙏 Full Credits To All Sources
 
-> This tool does not own any blocklist. All data is fetched live from these amazing open-source maintainers. Full respect and thanks to every project below 🙏
->
-> Total: **86 Blocklist URLs + 13 Upstream DNS Servers**
+## 🔒 Privacy Policy
 
-### 🔰 Core Unified Lists - 5 Sources
-- 📦 **[StevenBlack Unified Hosts](https://github.com/StevenBlack/hosts)** — Base for Ads + Malware
-- 📦 **[AdAway](https://adaway.org)** — Trusted mobile adblock base
-- 📦 **[Peter Lowe's Adservers - yoyo.org](https://pgl.yoyo.org)** — Classic adserver list
-- 📦 **[MVPS Hosts](https://winhelp2002.mvps.org)** — Classic Windows hosts file
-- 📦 **[Someonewhocares by Dan Pollock](https://someonewhocares.org)** — Privacy-focused base
+- **Local Processing:** All domain resolution and filtering occurs strictly on your device inside Termux at `127.0.0.1`.
+- **Zero Data Collection:** No query records, IP addresses, or hardware signatures are collected, stored, or phoned home.
+- **Direct Upstream Queries:** Uncached queries are forwarded directly to standard recursive DNS providers (Google, Cloudflare, Quad9, OpenDNS) with no third-party proxy intercepting traffic.
 
-### 📢 Ads & Banners - 16 Sources
-- 📢 **[GoodbyeAds by jerryn70](https://github.com/jerryn70/GoodbyeAds)**
-- 📢 **[Badd-Boyz-Hosts by Mitchell Krogza](https://github.com/mitchellkrogza/Badd-Boyz-Hosts)**
-- 📢 **[Ad-wars by jdlingyu](https://github.com/jdlingyu/ad-wars)**
-- 📢 **[KADhosts by PolishFiltersTeam](https://github.com/PolishFiltersTeam/KADhosts)**
-- 📢 **[hosts-VN by bigdargon](https://github.com/bigdargon/hostsVN)**
-- 📢 **[Adservers by anudeepND](https://github.com/anudeepND/blacklist)**
-- 📢 **[SNAFU List by RooneyMcNibNug](https://github.com/RooneyMcNibNug/pihole-stuff)**
-- 📢 **[dbl-oisd-nl by ookangzheng](https://github.com/ookangzheng/dbl-oisd-nl)**
-- 📢 **[yhosts by VeleSila](https://github.com/VeleSila/yhosts)**
-- 📢 **[yhosts by vokins](https://github.com/vokins/yhosts)**
-- 📢 **[tiuxo hosts](https://github.com/tiuxo/hosts)**
-- 📢 **[neodevhost by neodevpro](https://github.com/neodevpro/neodevhost)**
-- 📢 **[AdAwayList](https://github.com/AssoEchworpsOfPurpose/AdAwayList)**
-- 📢 **[xlimit91 Block List](https://github.com/xlimit91/xlimit91-block-list)**
-- 📢 **[TheGreatWall by Sekhan](https://github.com/Sekhan/TheGreatWall)**
-- 📢 **[W3C Blocklist by Kees1958](https://github.com/Kees1958/W3C_annual_most_used_survey_blocklist)**
+---
 
-### 👁️ Tracking & Privacy - 18 Sources
-- 👁️ **[1Hosts Lite by badmojr](https://github.com/badmojr/1Hosts)**
-- 👁️ **[hosts.extras Tracking by FadeMind](https://github.com/FadeMind/hosts.extras)**
-- 👁️ **[hosts.extras UncheckyAds by FadeMind](https://github.com/FadeMind/hosts.extras)**
-- 👁️ **[hosts.extras add.Risk by FadeMind](https://github.com/FadeMind/hosts.extras)**
-- 👁️ **[hosts.extras add.Spam by FadeMind](https://github.com/FadeMind/hosts.extras)**
-- 👁️ **[CombinedPrivacyBlockLists by bongochong](https://github.com/bongochong/CombinedPrivacyBlockLists)**
-- 👁️ **[lightswitch05 ads-and-tracking-extended](https://github.com/lightswitch05/hosts)**
-- 👁️ **[lightswitch05 tracking-aggressive-extended](https://github.com/lightswitch05/hosts)**
-- 👁️ **[NoTrack Blocklist by Quidsup](https://gitlab.com/quidsup/notrack-blocklists)**
-- 👁️ **[NoTrack Malware by Quidsup](https://gitlab.com/quidsup/notrack-blocklists)**
-- 👁️ **[notracking hosts-blocklists](https://github.com/notracking/hosts-blocklists)**
-- 👁️ **[Frogeye Firstparty Trackers](https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt)**
-- 👁️ **[Frogeye Multiparty Trackers](https://hostfiles.frogeye.fr/multiparty-trackers-hosts.txt)**
-- 👁️ **[Disconnect Simple Tracking](https://disconnect.me)**
-- 👁️ **[Disconnect Simple Ad](https://disconnect.me)**
-- 👁️ **[Disconnect Simple Malvertising](https://disconnect.me)**
-- 👁️ **[pfblockerng-feeds by angelics](https://github.com/angelics/pfblockerng-feeds)**
-- 👁️ **[ublock-umatrix by migueldemoura](https://github.com/migueldemoura/ublock-umatrix-rulesets)**
+## 🙏 Third-Party Sources & Attribution
 
-### 🦠 Malware, Phishing, Scam & Spam - 10 Sources
-- 🦠 **[HaGeZi Pro Blocklist](https://github.com/hagezi/dns-blocklists)**
-- 🦠 **[Abuse.ch URLhaus](https://urlhaus.abuse.ch)**
-- 🦠 **[DandelionSprout Anti-Malware](https://github.com/DandelionSprout/adfilt)**
-- 🦠 **[Scam Blocklist by durablenapkin](https://github.com/durablenapkin/scamblocklist)**
-- 🦠 **[Spam404 Lists](https://github.com/Spam404/lists)**
-- 🦠 **[Ultimate Hosts Blacklist](https://github.com/Ultimate-Hosts-Blacklist/Ultimate.Hosts.Blacklist)**
-- 🦠 **[OSINT DigitalSide Threat-Intel](https://osint.digitalside.it)**
-- 🦠 **[Phishing Army Extended](https://phishing.army)**
-- 🦠 **[EnergizedBlu by HorusTeknique](https://github.com/HorusTeknique/EnergizedBlu)**
-- ⛏️ **[NoCoin List by hoshsadiq](https://github.com/hoshsadiq/adblock-nocoin-list)** — Crypto mining protection
+`amit-dab` is an independent aggregation and performance utility. It does not claim ownership of any third-party blocklist or upstream infrastructure. All domain lists and DNS services remain the intellectual property of their respective maintainers.
 
-### 📱 Mobile, Smart TV & OS Telemetry - 16 Sources
-- 📱 **[Perflyst SmartTV](https://github.com/Perflyst/PiHoleBlocklist)**
-- 📱 **[Perflyst Android-Tracking](https://github.com/Perflyst/PiHoleBlocklist)**
-- 📱 **[Perflyst AmazonFireTV](https://github.com/Perflyst/PiHoleBlocklist)**
-- 📱 **[r-a-y AdguardMobileAds](https://github.com/r-a-y/mobile-hosts)**
-- 📱 **[r-a-y AdguardMobileSpyware](https://github.com/r-a-y/mobile-hosts)**
-- 💻 **[WindowsSpyBlocker by crazy-max](https://github.com/crazy-max/WindowsSpyBlocker)**
-- 📺 **[NextDNS - Alexa](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Apple](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Huawei](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Roku](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Samsung](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Sonos](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Windows](https://github.com/nextdns/metadata)**
-- 📺 **[NextDNS - Xiaomi](https://github.com/nextdns/metadata)**
-- 📦 **[chadmayfield Blocklists](https://github.com/chadmayfield/my-pihole-blocklists)**
-- 🌐 **[dohservers by oneoffdallas](https://github.com/oneoffdallas/dohservers)**
+### Core Unified Rulesets (5 Sources)
+- [StevenBlack Unified Hosts](https://github.com/StevenBlack/hosts) — Base list for broad ad and malware defense
+- [AdAway Official Hosts](https://adaway.org) — Open-source mobile advertisement blocklist
+- [Peter Lowe's Adservers (Yoyo.org)](https://pgl.yoyo.org/adservers/) — Foundational advertisement database
+- [MVPS Hosts](https://winhelp2002.mvps.org/hosts.htm) — Classic hostname filtering project
+- [Someonewhocares Hosts](https://someonewhocares.org/hosts/) — Maintained by Dan Pollock
 
-### 🔥 Firebog Collection - 10 Sources
-- 🔥 **Firebog AdguardDNS** - `https://v.firebog.net/hosts/AdguardDNS.txt`
-- 🔥 **Firebog Admiral** - `https://v.firebog.net/hosts/Admiral.txt`
-- 🔥 **Firebog Easylist** - `https://v.firebog.net/hosts/Easylist.txt`
-- 🔥 **Firebog Easyprivacy** - `https://v.firebog.net/hosts/Easyprivacy.txt`
-- 🔥 **Firebog Prigent-Ads** - `https://v.firebog.net/hosts/Prigent-Ads.txt`
-- 🔥 **Firebog Prigent-Crypto** - `https://v.firebog.net/hosts/Prigent-Crypto.txt`
-- 🔥 **Firebog Prigent-Malware** - `https://v.firebog.net/hosts/Prigent-Malware.txt`
-- 🔥 **Firebog RPiList-Malware** - `https://v.firebog.net/hosts/RPiList-Malware.txt`
-- 🔥 **Firebog RPiList-Phishing** - `https://v.firebog.net/hosts/RPiList-Phishing.txt`
-- 🔥 **Firebog w3kbl** - `https://v.firebog.net/hosts/static/w3kbl.txt`
-- 🌐 Main Website: **[https://firebog.net](https://firebog.net)**
+### Advertisements & Popups (16 Sources)
+- [GoodbyeAds by jerryn70](https://github.com/jerryn70/GoodbyeAds)
+- [Badd-Boyz-Hosts by Mitchell Krogza](https://github.com/mitchellkrogza/Badd-Boyz-Hosts)
+- [Ad-wars by jdlingyu](https://github.com/jdlingyu/ad-wars)
+- [KADhosts by PolishFiltersTeam](https://github.com/PolishFiltersTeam/KADhosts)
+- [hosts-VN by bigdargon](https://github.com/bigdargon/hostsVN)
+- [Adservers List by anudeepND](https://github.com/anudeepND/blacklist)
+- [SNAFU List by RooneyMcNibNug](https://github.com/RooneyMcNibNug/pihole-stuff)
+- [dbl-oisd-nl by ookangzheng](https://github.com/ookangzheng/dbl-oisd-nl)
+- [yhosts by VeleSila](https://github.com/VeleSila/yhosts)
+- [yhosts by vokins](https://github.com/vokins/yhosts)
+- [Tiuxo Host List](https://github.com/tiuxo/hosts)
+- [NeoDevHost by neodevpro](https://github.com/neodevpro/neodevhost)
+- [AdAwayList by AssoEchworpsOfPurpose](https://github.com/AssoEchworpsOfPurpose/AdAwayList)
+- [xlimit91 Block List](https://github.com/xlimit91/xlimit91-block-list)
+- [TheGreatWall by Sekhan](https://github.com/Sekhan/TheGreatWall)
+- [W3C Survey Blocklist by Kees1958](https://github.com/Kees1958/W3C_annual_most_used_survey_blocklist)
 
-### 🌐 The Block List Project - 11 Sources
-- 🌐 **BlocklistProject ads, tracking, malware, scam, phishing, ransomware, fraud, abuse, crypto, drugs, gambling**
-- 🌐 Main Project: **[https://github.com/blocklistproject/Lists](https://github.com/blocklistproject/Lists)**
+### Tracking & Privacy (18 Sources)
+- [1Hosts Lite by badmojr](https://github.com/badmojr/1Hosts)
+- [hosts.extras Tracking by FadeMind](https://github.com/FadeMind/hosts.extras)
+- [hosts.extras UncheckyAds by FadeMind](https://github.com/FadeMind/hosts.extras)
+- [hosts.extras add.Risk by FadeMind](https://github.com/FadeMind/hosts.extras)
+- [hosts.extras add.Spam by FadeMind](https://github.com/FadeMind/hosts.extras)
+- [CombinedPrivacyBlockLists by bongochong](https://github.com/bongochong/CombinedPrivacyBlockLists)
+- [Lightswitch05 Ads & Tracking Extended](https://github.com/lightswitch05/hosts)
+- [Lightswitch05 Tracking Aggressive Extended](https://github.com/lightswitch05/hosts)
+- [NoTrack Blocklist by Quidsup](https://gitlab.com/quidsup/notrack-blocklists)
+- [NoTrack Malware by Quidsup](https://gitlab.com/quidsup/notrack-blocklists)
+- [NoTracking Blocklists](https://github.com/notracking/hosts-blocklists)
+- [Frogeye First-Party Trackers](https://hostfiles.frogeye.fr)
+- [Frogeye Multi-Party Trackers](https://hostfiles.frogeye.fr)
+- [Disconnect.me Simple Tracking](https://disconnect.me)
+- [Disconnect.me Simple Advertising](https://disconnect.me)
+- [Disconnect.me Malvertising](https://disconnect.me)
+- [pfBlockerNG Feeds by angelics](https://github.com/angelics/pfblockerng-feeds)
+- [uBlock-uMatrix Rulesets by migueldemoura](https://github.com/migueldemoura/ublock-umatrix-rulesets)
 
-### 🌍 Upstream DNS Providers - 13 Speed Servers
-> These trusted public servers are used only for resolving DNS. Huge thanks:
+### Malware, Phishing & Fraud (10 Sources)
+- [HaGeZi Multi PRO DNS Blocklist](https://github.com/hagezi/dns-blocklists)
+- [abuse.ch URLhaus Database](https://urlhaus.abuse.ch)
+- [DandelionSprout Anti-Malware](https://github.com/DandelionSprout/adfilt)
+- [Scam Blocklist by durablenapkin](https://github.com/durablenapkin/scamblocklist)
+- [Spam404 Verified Database](https://github.com/Spam404/lists)
+- [Ultimate Hosts Blacklist](https://github.com/Ultimate-Hosts-Blacklist/Ultimate.Hosts.Blacklist)
+- [OSINT DigitalSide Threat-Intel](https://osint.digitalside.it)
+- [Phishing Army Extended Feed](https://phishing.army)
+- [Energized Protection Blu List](https://github.com/HorusTeknique/EnergizedBlu)
+- [NoCoin Crypto Miner Blocklist by hoshsadiq](https://github.com/hoshsadiq/adblock-nocoin-list)
 
-| 🌍 Provider | 📍 Primary IP | 📍 Secondary IP |
+### Telemetry, Smart TVs & Mobile Spyware (16 Sources)
+- [Perflyst SmartTV Telemetry Blocklist](https://github.com/Perflyst/PiHoleBlocklist)
+- [Perflyst Android Telemetry Filter](https://github.com/Perflyst/PiHoleBlocklist)
+- [Perflyst Amazon FireTV Filter](https://github.com/Perflyst/PiHoleBlocklist)
+- [AdguardMobileSpyware by r-a-y](https://github.com/r-a-y/mobile-hosts)
+- [AdguardMobileAds by r-a-y](https://github.com/r-a-y/mobile-hosts)
+- [WindowsSpyBlocker by crazy-max](https://github.com/crazy-max/WindowsSpyBlocker)
+- [NextDNS Metadata Tracking Rulesets](https://github.com/nextdns/metadata) (Alexa, Apple, Huawei, Roku, Samsung, Sonos, Windows, Xiaomi)
+- [ChadMayfield Pi-hole Blocklists](https://github.com/chadmayfield/my-pihole-blocklists)
+- [DoH Servers Blocklist by oneoffdallas](https://github.com/oneoffdallas/dohservers)
+
+### The Firebog Collection (10 Sources)
+- [The Firebog Lists](https://firebog.net): AdguardDNS, Admiral, Easylist, Easyprivacy, Prigent-Ads, Prigent-Crypto, Prigent-Malware, RPiList-Malware, RPiList-Phishing, w3kbl.
+
+### The Block List Project (11 Categories)
+- [The Block List Project](https://github.com/blocklistproject/Lists): Ads, Tracking, Malware, Phishing, Scam, Ransomware, Fraud, Abuse, Crypto, Drugs, Gambling.
+
+### Upstream DNS Resolvers (13 Anycast Proxies)
+| Provider | Primary IP | Secondary IP |
 | :--- | :--- | :--- |
-| Google DNS | `8.8.8.8` | `8.8.4.4` |
-| Cloudflare DNS | `1.1.1.1` | `1.0.0.1` |
-| Quad9 DNS | `9.9.9.9` | `149.112.112.112` |
-| OpenDNS | `208.67.222.222` | `208.67.220.220` |
-| AdGuard DNS | `94.140.14.14` | `94.140.15.15` |
-| CleanBrowsing | `185.228.168.9` | - |
-| Alternate DNS | `76.76.19.19` | - |
-| Verisign DNS | `64.6.64.6` | - |
-
-> ⚖️ **Legal Note:** All blocklists, names and trademarks belong to their respective owners. This project is an independent aggregator and is NOT affiliated with, endorsed by Google, Cloudflare, Quad9, AdGuard, or any list maintainer. All rights remain with original authors.
+| **Google Public DNS** | `8.8.8.8` | `8.8.4.4` |
+| **Cloudflare DNS** | `1.1.1.1` | `1.0.0.1` |
+| **Quad9 Threat-Blocking DNS** | `9.9.9.9` | `149.112.112.112` |
+| **Cisco OpenDNS** | `208.67.222.222` | `208.67.220.220` |
+| **AdGuard Default DNS** | `94.140.14.14` | `94.140.15.15` |
+| **CleanBrowsing Security** | `185.228.168.9` | — |
+| **Alternate DNS** | `76.76.19.19` | — |
+| **Verisign Public DNS** | `64.6.64.6` | — |
 
 ---
+
 ## ⚠️ Disclaimer
 
-> 1. This tool is for **educational and privacy protection purposes only.**
-> 2. DNS blocking does not block 100% of ads (Example: YouTube in-video ads served from same domain).
-> 3. Some apps depend on trackers and may break. Please use the Whitelist feature.
-> 4. Blocking ads may violate Terms of Service of some websites or apps. User is solely responsible for compliance.
-> 5. This software is provided **"AS IS"** without warranty of any kind. Author is not liable for any damage, data loss or connectivity issues.
-> 6. Always verify code yourself before running any script from the internet.
->
-> **Use at your own risk.**
+1. **Educational & Defensive Purpose:** This utility is designed strictly for privacy auditing, latency enhancement, and defensive domain filtering.
+2. **First-Party Ads:** DNS sinkholes cannot inspect encrypted HTTPS payload data. Advertisements served directly from the same domain as primary media (such as YouTube in-stream video advertisements) cannot be blocked via DNS without breaking playback functionality.
+3. **Application Compatibility:** Certain modern applications may fail to initialize if telemetry endpoints are unreachable. Users should utilize the built-in Whitelist management tool (`amit-dab` -> Option `[5]`) to unblock necessary service domains.
+4. **Warranty Notice:** This software is provided **"AS IS"**, without warranty of any kind, express or implied. The author assumes no responsibility for network misconfiguration or operational interruptions.
 
 ---
+
 ## 📄 License
 
 ```text
+MIT License
+
 Copyright (c) 2026 Amit Mandovkar
-Licensed under the MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
-> This project is free under the **MIT License**. You can freely use, copy, modify, and share it, with credit to the original author **Amit Mandovkar**.
-> 
-> See LICENSE file for full details.
+---
+
+## 👨‍💻 Author & Contact
+
+- **Lead Developer:** Amit Mandovkar
+- **Origin:** Maharashtra, India 🇮🇳
+- **GitHub Profile:** [https://github.com/AmitMandovkar](https://github.com/AmitMandovkar)
+- **Project Repository:** [https://github.com/AmitMandovkar/amit-dab_1.0_all.deb](https://github.com/AmitMandovkar/amit-dab_1.0_all.deb)
 
 ---
-## 👨‍💻 Author
 
-**Name:** Amit Mandovkar
-**Country:** India 🇮🇳
-**Project:** DNS Ad Blocker - Ultimate Edition
-**GitHub:** https://github.com/AmitMandovkar
-**This Repo:** https://github.com/AmitMandovkar/amit-dab_1.0_all.deb
+## ❓ Frequently Asked Questions
 
-> Built for the Termux Community with ❤️
+**Q: Does `amit-dab` require root access on Android?**  
+A: No. It operates on an unprivileged high port (`8053`) entirely within user space in Termux.
 
----
-## ❓ FAQ
+**Q: Does running this tool drain phone battery?**  
+A: No. Unlike local VPN-based blocking applications which constantly process all device IP traffic through a virtual network interface, `amit-dab` is an event-driven Python daemon that remains idle between DNS queries.
 
-| ❓ Question | 💡 Answer |
-| :--- | :--- |
-| 🔓 Is root required? | No. It works 100% without root. |
-| 🔋 Will it drain battery? | No. It is a lightweight local server, not a VPN. |
-| ▶️ Will it block YouTube ads? | Banners and trackers will be blocked. For video ads, use Private DNS + ReVanced. |
-| 🔒 Is it safe? | Yes. Open-source, runs on localhost, zero data collection. |
-| 📦 Install command? | Use Method 1 one-line command above with your GitHub link. |
-| 🐞 Found a bug? | Open an Issue on GitHub with Termux version + error log. |
+**Q: How do I verify that the service is actively intercepting?**  
+A: Run `amit-dab`, press `[8]` for automated diagnostics, or execute this command in a separate Termux session:
+```bash
+dig @127.0.0.1 -p 8053 doubleclick.net
+```
+If the output answers with `0.0.0.0`, the sinkhole is working as intended.
+
+**Q: How can I update the local blocklist?**  
+A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and reload rules from all 86 upstream sources automatically.
 
 ---
+
 <div align="center">
 
-**Copyright © 2026 Amit Mandovkar | Licensed under MIT License**
-### ⚡ Stay Ad-Free & Fast! 🛡️
+**Copyright © 2026 Amit Mandovkar | Released under the MIT License**
 
 </div>
