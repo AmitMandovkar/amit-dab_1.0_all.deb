@@ -199,19 +199,13 @@ Launch the interactive control terminal at any time by running:
 amit-dab
 ```
 
-### Quick Navigation
-1. Press **`1`** to start the local DNS daemon on `127.0.0.1#8053`.
-2. Press **`4`** to download and aggregate the latest rules from all 86 global blocklists.
-3. Press **`8`** to run a local loopback diagnostic to verify that advertisement domains resolve to `0.0.0.0`.
-4. Press **`9`** to benchmark upstream latency across all 13 integrated Anycast providers.
-
 ### System-Wide Android Integration
 Because Android enforces process-level security boundaries, background applications in non-root Termux cannot rebind standard port 53 globally without a local VPN loop or root access.
 
 For full-device protection across all installed Android applications:
 ```text
 Android Settings > Network & Internet > Private DNS > Select 'Private DNS provider hostname':
-dns.adguard.com  (or  family.cloudflare-dns.com)
+dns.adguard.com  (or family.cloudflare-dns.com)
 ```
 *Comprehensive configuration guides for various Android skins are documented in menu option **[13]**.*
 
@@ -394,8 +388,6 @@ SOFTWARE.
   <a href="https://github.com/AmitMandovkar"><img src="https://img.shields.io/badge/GitHub-AmitMandovkar-black?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
   <img src="https://img.shields.io/badge/Made_in-Maharashtra,_India-orange?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2Zz4=" alt="India"/>
 </p>
-
-<p align="right"><a href="#readme">⬆ Back to Top</a></p>
 
 ---
 
