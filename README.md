@@ -3,6 +3,7 @@
 <div align="center">
 
 # 🛡️ DNS AD BLOCKER - ULTIMATE EDITION ⚡
+
 ### High-Performance DNS Sinkhole & Network Accelerator Built for Termux (No Root Required)
 
 > Created by **Amit Mandovkar** | Open Source | MIT License | Privacy-First Architecture
@@ -62,7 +63,6 @@ Operating locally on `127.0.0.1#8053`, it intercepts domain lookups and neutrali
 ═════════════════════════════════════════════════════════════════
 ```
 
-
 ---
 
 ## ✅ Trust & Verification
@@ -73,6 +73,7 @@ Security, transparency, and user safety are fundamental to this project:
 - **Strict Localhost Binding:** The service binds exclusively to loopback address `127.0.0.1`. It is physically unreachable from external networks, cellular gateways, or local Wi-Fi peers.
 - **Zero Telemetry:** No user traffic, domain queries, device specs, or telemetry records are collected, stored, or transmitted to any remote server.
 - **Independent Package Audit:** You can inspect the complete contents of the package directly in Termux before installing:
+
   ```bash
   dpkg-deb -c amit-dab_1.0_all.deb
   dpkg-deb -R amit-dab_1.0_all.deb ./extracted_pkg/
@@ -94,6 +95,7 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 ## ✨ Comprehensive Features
 
 ### 🛡️ 1. Filtering & Threat Protection
+
 | Feature | Technical Specification |
 | :--- | :--- |
 | **Active Ruleset** | 500,000+ deduplicated, normalized hostnames |
@@ -105,6 +107,7 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 | **Custom Rules** | User-managed `/whitelist.txt` and `/blocklist.txt` with instantaneous reload |
 
 ### ⚡ 2. Network Performance Specs
+
 | Component | Metric |
 | :--- | :--- |
 | **Local Cache** | 15,000 entries managed with Least-Recently-Used (LRU) eviction |
@@ -114,6 +117,7 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 | **Port Allocation** | Unprivileged port `8053` default (no root privileges needed) |
 
 ### 🔧 3. Terminal Control Interface
+
 | Command Option | Functionality |
 | :---: | :--- |
 | **[1] / [2]** | Start / Stop background daemon with PID state management |
@@ -200,13 +204,16 @@ amit-dab
 ```
 
 ### System-Wide Android Integration
+
 Because Android enforces process-level security boundaries, background applications in non-root Termux cannot rebind standard port 53 globally without a local VPN loop or root access.
 
 For full-device protection across all installed Android applications:
+
 ```text
 Android Settings > Network & Internet > Private DNS > Select 'Private DNS provider hostname':
 dns.adguard.com  (or family.cloudflare-dns.com)
 ```
+
 *Comprehensive configuration guides for various Android skins are documented in menu option **[13]**.*
 
 ---
@@ -226,6 +233,7 @@ $HOME/dns-adblocker/
 ```
 
 ### Default Parameters (`config.txt`)
+
 ```text
 CACHE_ENABLED=true
 CACHE_TTL=7200
@@ -253,6 +261,7 @@ DNS_BIND_PORT=8053
 `amit-dab` is an independent aggregation and performance utility. It does not claim ownership of any third-party blocklist or upstream infrastructure. All domain lists and DNS services remain the intellectual property of their respective maintainers.
 
 ### Core Unified Rulesets (5 Sources)
+
 - [StevenBlack Unified Hosts](https://github.com/StevenBlack/hosts) — Base list for broad ad and malware defense
 - [AdAway Official Hosts](https://adaway.org) — Open-source mobile advertisement blocklist
 - [Peter Lowe's Adservers (Yoyo.org)](https://pgl.yoyo.org/adservers/) — Foundational advertisement database
@@ -260,6 +269,7 @@ DNS_BIND_PORT=8053
 - [Someonewhocares Hosts](https://someonewhocares.org/hosts/) — Maintained by Dan Pollock
 
 ### Advertisements & Popups (16 Sources)
+
 - [GoodbyeAds by jerryn70](https://github.com/jerryn70/GoodbyeAds)
 - [Badd-Boyz-Hosts by Mitchell Krogza](https://github.com/mitchellkrogza/Badd-Boyz-Hosts)
 - [Ad-wars by jdlingyu](https://github.com/jdlingyu/ad-wars)
@@ -278,6 +288,7 @@ DNS_BIND_PORT=8053
 - [W3C Survey Blocklist by Kees1958](https://github.com/Kees1958/W3C_annual_most_used_survey_blocklist)
 
 ### Tracking & Privacy (18 Sources)
+
 - [1Hosts Lite by badmojr](https://github.com/badmojr/1Hosts)
 - [hosts.extras Tracking by FadeMind](https://github.com/FadeMind/hosts.extras)
 - [hosts.extras UncheckyAds by FadeMind](https://github.com/FadeMind/hosts.extras)
@@ -298,6 +309,7 @@ DNS_BIND_PORT=8053
 - [uBlock-uMatrix Rulesets by migueldemoura](https://github.com/migueldemoura/ublock-umatrix-rulesets)
 
 ### Malware, Phishing & Fraud (10 Sources)
+
 - [HaGeZi Multi PRO DNS Blocklist](https://github.com/hagezi/dns-blocklists)
 - [abuse.ch URLhaus Database](https://urlhaus.abuse.ch)
 - [DandelionSprout Anti-Malware](https://github.com/DandelionSprout/adfilt)
@@ -310,6 +322,7 @@ DNS_BIND_PORT=8053
 - [NoCoin Crypto Miner Blocklist by hoshsadiq](https://github.com/hoshsadiq/adblock-nocoin-list)
 
 ### Telemetry, Smart TVs & Mobile Spyware (16 Sources)
+
 - [Perflyst SmartTV Telemetry Blocklist](https://github.com/Perflyst/PiHoleBlocklist)
 - [Perflyst Android Telemetry Filter](https://github.com/Perflyst/PiHoleBlocklist)
 - [Perflyst Amazon FireTV Filter](https://github.com/Perflyst/PiHoleBlocklist)
@@ -321,12 +334,15 @@ DNS_BIND_PORT=8053
 - [DoH Servers Blocklist by oneoffdallas](https://github.com/oneoffdallas/dohservers)
 
 ### The Firebog Collection (10 Sources)
+
 - [The Firebog Lists](https://firebog.net): AdguardDNS, Admiral, Easylist, Easyprivacy, Prigent-Ads, Prigent-Crypto, Prigent-Malware, RPiList-Malware, RPiList-Phishing, w3kbl.
 
 ### The Block List Project (11 Categories)
+
 - [The Block List Project](https://github.com/blocklistproject/Lists): Ads, Tracking, Malware, Phishing, Scam, Ransomware, Fraud, Abuse, Crypto, Drugs, Gambling.
 
 ### Upstream DNS Resolvers (13 Anycast Proxies)
+
 | Provider | Primary IP | Secondary IP |
 | :--- | :--- | :--- |
 | **Google Public DNS** | `8.8.8.8` | `8.8.4.4` |
@@ -386,27 +402,29 @@ SOFTWARE.
 
 <p align="center">
   <a href="https://github.com/AmitMandovkar"><img src="https://img.shields.io/badge/GitHub-AmitMandovkar-black?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-  <img src="https://img.shields.io/badge/Made_in-Maharashtra,_India-orange?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2Zz4=" alt="India"/>
+  <img src="https://img.shields.io/badge/Made_in-Maharashtra,_India-orange?style=for-the-badge" alt="India"/>
 </p>
 
 ---
 
 ## ❓ Frequently Asked Questions
 
-**Q: Does `amit-dab` require root access on Android?**  
+**Q: Does `amit-dab` require root access on Android?**<br>
 A: No. It operates on an unprivileged high port (`8053`) entirely within user space in Termux.
 
-**Q: Does running this tool drain phone battery?**  
+**Q: Does running this tool drain phone battery?**<br>
 A: No. Unlike local VPN-based blocking applications which constantly process all device IP traffic through a virtual network interface, `amit-dab` is an event-driven Python daemon that remains idle between DNS queries.
 
-**Q: How do I verify that the service is actively intercepting?**  
+**Q: How do I verify that the service is actively intercepting?**<br>
 A: Run `amit-dab`, press `[8]` for automated diagnostics, or execute this command in a separate Termux session:
+
 ```bash
 dig @127.0.0.1 -p 8053 doubleclick.net
 ```
+
 If the output answers with `0.0.0.0`, the sinkhole is working as intended.
 
-**Q: How can I update the local blocklist?**  
+**Q: How can I update the local blocklist?**<br>
 A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and reload rules from all 86 upstream sources automatically.
 
 ---
@@ -418,7 +436,7 @@ A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and r
 <p align="center">
   <img src="https://img.shields.io/badge/100%25-Open_Source-brightgreen?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Open Source"/>
   <img src="https://img.shields.io/badge/Privacy-First-blue?style=flat-square&logo=shield&logoColor=white" alt="Privacy"/>
-  <img src="https://img.shields.io/badge/No_Telemetry-red?style=flat-square&logo=eyeoff&logoColor=white" alt="No Telemetry"/>
+  <img src="https://img.shields.io/badge/No_Telemetry-red?style=flat-square" alt="No Telemetry"/>
 </p>
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00d4ff,100:00ff9d&height=140&section=footer" alt="Footer"/>
