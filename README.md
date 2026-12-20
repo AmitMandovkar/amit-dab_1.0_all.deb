@@ -9,7 +9,7 @@
 > Created by **Amit Mandovkar** | Open Source | MIT License | Privacy-First Architecture
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=18&duration=3000&pause=1000&color=00FF9D&center=true&vCenter=true&width=800&lines=500%2C000%2B+Verified+Unique+Domains;86+Trusted+Global+Blocklists;13+Anycast+DNS+Proxies;15%2C000+Entries+LRU+Cache;100%25+Open+Source+%7C+Privacy-First" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=00FF9D&center=true&vCenter=true&width=520&height=50&lines=500%2C000%2B+Verified+Unique+Domains;86+Trusted+Global+Blocklists;13+Anycast+DNS+Proxies;15%2C000+Entries+LRU+Cache;100%25+Open+Source+%7C+Privacy-First" alt="Typing SVG" />
 </p>
 
 </div>
