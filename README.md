@@ -415,8 +415,6 @@ A: No. It operates on an unprivileged high port (`8053`) entirely within user sp
 **Q: Does running this tool drain phone battery?**<br>
 A: No. Unlike local VPN-based blocking applications which constantly process all device IP traffic through a virtual network interface, `amit-dab` is an event-driven Python daemon that remains idle between DNS queries.
 
-If the output answers with `0.0.0.0`, the sinkhole is working as intended.
-
 **Q: How can I update the local blocklist?**<br>
 A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and reload rules from all 86 upstream sources automatically.
 
