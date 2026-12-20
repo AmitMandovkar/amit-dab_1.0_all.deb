@@ -34,7 +34,6 @@
 - [Third-Party Sources & Attribution](#-third-party-sources--attribution)
 - [Disclaimer](#disclaimer)
 - [License](#-license)
-- [Author & Contact](#-author--contact)
 - [Frequently Asked Questions](#-frequently-asked-questions)
 
 ---
@@ -401,13 +400,6 @@ SOFTWARE.
 
 ---
 
-## 👨‍💻 Author & Contact
-
-- **Lead Developer:** Amit Mandovkar
-- **Origin:** Maharashtra, India 🇮🇳
-- **GitHub Profile:** [https://github.com/AmitMandovkar](https://github.com/AmitMandovkar)
-- **Project Repository:** [https://github.com/AmitMandovkar/amit-dab_1.0_all.deb](https://github.com/AmitMandovkar/amit-dab_1.0_all.deb)
-
 <p align="center">
   <a href="https://github.com/AmitMandovkar"><img src="https://img.shields.io/badge/GitHub-AmitMandovkar-black?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
   <img src="https://img.shields.io/badge/Made_in-Maharashtra,_India-orange?style=for-the-badge" alt="India"/>
@@ -423,11 +415,6 @@ A: No. It operates on an unprivileged high port (`8053`) entirely within user sp
 **Q: Does running this tool drain phone battery?**<br>
 A: No. Unlike local VPN-based blocking applications which constantly process all device IP traffic through a virtual network interface, `amit-dab` is an event-driven Python daemon that remains idle between DNS queries.
 
-**Q: How do I verify that the service is actively intercepting?**<br>
-A: Run `amit-dab`, press `[8]` for automated diagnostics, or execute this command in a separate Termux session:
-
-```bash
-dig @127.0.0.1 -p 8053 doubleclick.net
 ```
 
 If the output answers with `0.0.0.0`, the sinkhole is working as intended.
