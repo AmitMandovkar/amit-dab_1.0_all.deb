@@ -160,15 +160,7 @@ This method fetches the binary package with verified HTTP status checks (`-f` fl
 pkg update -y && pkg install curl python dnsutils -y && (curl -f -sL "https://raw.githubusercontent.com/AmitMandovkar/amit-dab_1.0_all.deb/main/amit-dab_1.0_all.deb" -o amit-dab.deb || curl -f -sL "https://raw.githubusercontent.com/AmitMandovkar/amit-dab_1.0_all.deb/master/amit-dab_1.0_all.deb" -o amit-dab.deb) && dpkg -i ./amit-dab.deb && rm -f ./amit-dab.deb && amit-dab
 ```
 
-### Method 3: GitHub Releases Direct Download
-
-If you prefer installing from a specific GitHub Release tag:
-
-```bash
-pkg update -y && pkg install curl python dnsutils -y && curl -f -sL "https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/releases/latest/download/amit-dab_1.0_all.deb" -o amit-dab.deb && dpkg -i ./amit-dab.deb && rm -f ./amit-dab.deb && amit-dab
-```
-
-### Method 4: Step-by-Step Manual Setup
+### Method 3: Step-by-Step Manual Setup
 
 ```bash
 # 1. Update Termux package repositories
