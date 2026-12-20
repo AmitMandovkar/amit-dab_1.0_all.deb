@@ -18,21 +18,23 @@
 
 ## 📑 Table of Contents
 
-- [Overview](#-overview)
-- [Trust & Verification](#-trust--verification)
+- [Overview](#overview)
+- [Trust & Verification](#trust--verification)
 - [Core Architecture & Speed Engine](#core-architecture)
-- [Comprehensive Features](#-comprehensive-features)
+- [Comprehensive Features](#comprehensive-features)
 - [What It Blocks](#what-it-blocks)
-- [Installation for Termux](#-installation-for-termux)
-- [How To Use](#-how-to-use)
+- [Installation for Termux](#installation-for-termux)
+- [How To Use](#how-to-use)
 - [Directory Structure & Configuration](#directory-structure)
-- [Privacy Policy](#-privacy-policy)
-- [Third-Party Sources & Attribution](#-third-party-sources--attribution)
+- [Privacy Policy](#privacy-policy)
+- [Third-Party Sources & Attribution](#third-party-sources--attribution)
 - [Disclaimer](#disclaimer)
-- [License](#-license)
-- [Frequently Asked Questions](#-frequently-asked-questions)
+- [License](#license)
+- [Frequently Asked Questions](#frequently-asked-questions)
 
 ---
+
+<a id="overview"></a>
 
 ## 🌟 Overview
 
@@ -60,6 +62,8 @@ Operating locally on `127.0.0.1#8053`, it intercepts domain lookups and neutrali
 
 ---
 
+<a id="trust--verification"></a>
+
 ## ✅ Trust & Verification
 
 Security, transparency, and user safety are fundamental to this project:
@@ -82,6 +86,8 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 4. **Multi-Threaded Concurrency:** Powered by Python's `concurrent.futures.ThreadPoolExecutor` with up to 50 concurrent worker threads, preventing connection bottlenecks during heavy multi-tab browsing.
 
 ---
+
+<a id="comprehensive-features"></a>
 
 ## ✨ Comprehensive Features
 
@@ -136,6 +142,8 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 
 ---
 
+<a id="installation-for-termux"></a>
+
 ## 📦 Installation for Termux
 
 Choose any of the verified methods below. Every method uses the native Debian package manager (`dpkg -i`), preventing Termux repository errors.
@@ -180,6 +188,8 @@ amit-dab
 
 ---
 
+<a id="how-to-use"></a>
+
 ## 🎮 How To Use
 
 Launch the interactive control terminal at any time by running:
@@ -199,7 +209,7 @@ Android Settings > Network & Internet > Private DNS > Select 'Private DNS provid
 dns.adguard.com  (or family.cloudflare-dns.com)
 ```
 
-*Comprehensive configuration guides for various Android skins are documented in menu option **[13]**.
+*Comprehensive configuration guides for various Android skins are documented in menu option **[13]**.*
 
 ---
 
@@ -235,6 +245,8 @@ DNS_BIND_PORT=8053
 
 ---
 
+<a id="privacy-policy"></a>
+
 ## 🔒 Privacy Policy
 
 - **Local Processing:** All domain resolution and filtering occurs strictly on your device inside Termux at `127.0.0.1`.
@@ -242,6 +254,8 @@ DNS_BIND_PORT=8053
 - **Direct Upstream Queries:** Uncached queries are forwarded directly to standard recursive DNS providers (Google, Cloudflare, Quad9, OpenDNS) with no third-party proxy intercepting traffic.
 
 ---
+
+<a id="third-party-sources--attribution"></a>
 
 ## 🙏 Third-Party Sources & Attribution
 
@@ -354,6 +368,8 @@ DNS_BIND_PORT=8053
 
 ---
 
+<a id="license"></a>
+
 ## 📄 License
 
 ```text
@@ -388,6 +404,8 @@ SOFTWARE.
 </p>
 
 ---
+
+<a id="frequently-asked-questions"></a>
 
 ## ❓ Frequently Asked Questions
 
