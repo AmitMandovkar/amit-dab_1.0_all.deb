@@ -13,15 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb"><img src="https://img.shields.io/badge/Version-1.0-blue?style=for-the-badge&logo=tag&logoColor=white" alt="Version"/></a>
-  <a href="#-license"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge&logo=open-source-initiative&logoColor=white" alt="License"/></a>
-  <img src="https://img.shields.io/badge/Termux-Ready-00d4ff?style=for-the-badge&logo=android&logoColor=white" alt="Termux"/>
-  <img src="https://img.shields.io/badge/Root-Not_Required-orange?style=for-the-badge&logo=android&logoColor=white" alt="No Root"/>
-  <img src="https://img.shields.io/badge/Python-3.x-yellow?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Rules-500K+-red?style=for-the-badge&logo=shield&logoColor=white" alt="Rules"/>
-  <img src="https://img.shields.io/badge/Blocklists-86-purple?style=for-the-badge&logo=list&logoColor=white" alt="Blocklists"/>
-  <img src="https://img.shields.io/badge/Upstreams-13-cyan?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Upstreams"/>
-</p>
-
+  
 <p align="center">
   <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/stargazers"><img src="https://img.shields.io/github/stars/AmitMandovkar/amit-dab_1.0_all.deb?style=social" alt="Stars"/></a>
   <a href="https://github.com/AmitMandovkar/amit-dab_1.0_all.deb/network/members"><img src="https://img.shields.io/github/forks/AmitMandovkar/amit-dab_1.0_all.deb?style=social" alt="Forks"/></a>
