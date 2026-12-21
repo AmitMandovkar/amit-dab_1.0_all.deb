@@ -404,4 +404,4 @@ A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and r
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00d4ff,100:00ff9d&height=140&section=footer" alt="Footer"/>
 
 </div>
-```
+
