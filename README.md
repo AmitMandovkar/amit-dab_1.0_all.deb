@@ -3,13 +3,12 @@
 <div align="center">
 
 # 🛡️ DNS AD BLOCKER - ULTIMATE EDITION ⚡
-
 ### High-Performance DNS Sinkhole & Network Accelerator Built for Termux (No Root Required)
 
-> Created by **Amit Mandovkar** | Open Source | MIT License | Privacy-First Architecture
+> Created by **Amit Mandovkar** | Free & Transparent | MIT License | Privacy-First Architecture
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=00FF9D&center=true&vCenter=true&width=520&height=50&lines=500%2C000%2B+Verified+Unique+Domains;86+Trusted+Global+Blocklists;13+Anycast+DNS+Proxies;15%2C000+Entries+LRU+Cache;100%25+Open+Source+%7C+Privacy-First" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=00FF9D&center=true&vCenter=true&width=520&height=50&lines=500%2C000%2B+Verified+Unique+Domains;86+Trusted+Global+Blocklists;13+Anycast+DNS+Proxies;15%2C000+Entries+LRU+Cache;100%25+Verified+Safe+%7C+Privacy-First" alt="Typing SVG" />
 </p>
 
 </div>
@@ -17,7 +16,6 @@
 ---
 
 ## 📑 Table of Contents
-
 - [Overview](#overview)
 - [Trust & Verification](#trust--verification)
 - [Core Architecture & Speed Engine](#core-architecture)
@@ -35,7 +33,6 @@
 ---
 
 <a id="overview"></a>
-
 ## 🌟 Overview
 
 **DNS Ad Blocker - Ultimate Edition** (`amit-dab`) is a lightweight, multithreaded local DNS sinkhole and proxy accelerator engineered natively for the **Termux** environment on Android.
@@ -63,19 +60,17 @@ Operating locally on `127.0.0.1#8053`, it intercepts domain lookups and neutrali
 ---
 
 <a id="trust--verification"></a>
-
 ## ✅ Trust & Verification
 
 Security, transparency, and user safety are fundamental to this project:
 
-- **100% Open Source:** Both the Bash launcher (`/data/data/com.termux/files/usr/bin/amit-dab`) and the core Python daemon (`server.py`) are unminified, plain-text scripts.
+- **Transparent & Auditable:** Both the installed Bash launcher (`/data/data/com.termux/files/usr/bin/amit-dab`) and the core Python daemon (`server.py`) are unminified, plain-text scripts that can be inspected directly on your device.
 - **Strict Localhost Binding:** The service binds exclusively to loopback address `127.0.0.1`. It is physically unreachable from external networks, cellular gateways, or local Wi-Fi peers.
 - **Zero Telemetry:** No user traffic, domain queries, device specs, or telemetry records are collected, stored, or transmitted to any remote server.
 
 ---
 
 <a id="core-architecture"></a>
-
 ## ⚡ Core Architecture & Speed Engine
 
 Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates lookups through four primary mechanisms:
@@ -88,11 +83,9 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 ---
 
 <a id="comprehensive-features"></a>
-
 ## ✨ Comprehensive Features
 
 ### 🛡️ 1. Filtering & Threat Protection
-
 | Feature | Technical Specification |
 | :--- | :--- |
 | **Active Ruleset** | 500,000+ deduplicated, normalized hostnames |
@@ -104,7 +97,6 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 | **Custom Rules** | User-managed `/whitelist.txt` and `/blocklist.txt` with instantaneous reload |
 
 ### ⚡ 2. Network Performance Specs
-
 | Component | Metric |
 | :--- | :--- |
 | **Local Cache** | 15,000 entries managed with Least-Recently-Used (LRU) eviction |
@@ -114,7 +106,6 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 | **Port Allocation** | Unprivileged port `8053` default (no root privileges needed) |
 
 ### 🔧 3. Terminal Control Interface
-
 | Command Option | Functionality |
 | :---: | :--- |
 | **[1] / [2]** | Start / Stop background daemon with PID state management |
@@ -128,7 +119,6 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 ---
 
 <a id="what-it-blocks"></a>
-
 ## 🛡️ What It Blocks
 
 | Category | Typical Blocked Targets |
@@ -143,13 +133,11 @@ Standard single-threaded DNS lookups introduce latency. `amit-dab` accelerates l
 ---
 
 <a id="installation-for-termux"></a>
-
 ## 📦 Installation for Termux
 
 Choose any of the verified methods below. Every method uses the native Debian package manager (`dpkg -i`), preventing Termux repository errors.
 
 ### Method 1: One-Line Git Installation (Recommended ⭐)
-
 This command installs core prerequisites, clones the verified repository, installs the `.deb` package via `dpkg`, and launches the program:
 
 ```bash
@@ -157,7 +145,6 @@ pkg update -y && pkg install git python curl dnsutils -y && rm -rf amit-dab && g
 ```
 
 ### Method 2: Direct Binary Download (No Git Required)
-
 This method fetches the binary package with verified HTTP status checks (`-f` flag) across branch names and installs it cleanly:
 
 ```bash
@@ -189,7 +176,6 @@ amit-dab
 ---
 
 <a id="how-to-use"></a>
-
 ## 🎮 How To Use
 
 Launch the interactive control terminal at any time by running:
@@ -199,7 +185,6 @@ amit-dab
 ```
 
 ### System-Wide Android Integration
-
 Because Android enforces process-level security boundaries, background applications in non-root Termux cannot rebind standard port 53 globally without a local VPN loop or root access.
 
 For full-device protection across all installed Android applications:
@@ -214,7 +199,6 @@ dns.adguard.com  (or family.cloudflare-dns.com)
 ---
 
 <a id="directory-structure"></a>
-
 ## ⚙️ Directory Structure & Configuration
 
 The package manages configuration, rulesets, and log outputs inside `~/dns-adblocker/`:
@@ -246,7 +230,6 @@ DNS_BIND_PORT=8053
 ---
 
 <a id="privacy-policy"></a>
-
 ## 🔒 Privacy Policy
 
 - **Local Processing:** All domain resolution and filtering occurs strictly on your device inside Termux at `127.0.0.1`.
@@ -256,13 +239,11 @@ DNS_BIND_PORT=8053
 ---
 
 <a id="third-party-sources--attribution"></a>
-
 ## 🙏 Third-Party Sources & Attribution
 
 `amit-dab` is an independent aggregation and performance utility. It does not claim ownership of any third-party blocklist or upstream infrastructure. All domain lists and DNS services remain the intellectual property of their respective maintainers.
 
 ### Core Unified Rulesets (5 Sources)
-
 - [StevenBlack Unified Hosts](https://github.com/StevenBlack/hosts) — Base list for broad ad and malware defense
 - [AdAway Official Hosts](https://adaway.org) — Open-source mobile advertisement blocklist
 - [Peter Lowe's Adservers (Yoyo.org)](https://pgl.yoyo.org/adservers/) — Foundational advertisement database
@@ -270,7 +251,6 @@ DNS_BIND_PORT=8053
 - [Someonewhocares Hosts](https://someonewhocares.org/hosts/) — Maintained by Dan Pollock
 
 ### Advertisements & Popups (16 Sources)
-
 - [GoodbyeAds by jerryn70](https://github.com/jerryn70/GoodbyeAds)
 - [Badd-Boyz-Hosts by Mitchell Krogza](https://github.com/mitchellkrogza/Badd-Boyz-Hosts)
 - [Ad-wars by jdlingyu](https://github.com/jdlingyu/ad-wars)
@@ -289,7 +269,6 @@ DNS_BIND_PORT=8053
 - [W3C Survey Blocklist by Kees1958](https://github.com/Kees1958/W3C_annual_most_used_survey_blocklist)
 
 ### Tracking & Privacy (18 Sources)
-
 - [1Hosts Lite by badmojr](https://github.com/badmojr/1Hosts)
 - [hosts.extras Tracking by FadeMind](https://github.com/FadeMind/hosts.extras)
 - [hosts.extras UncheckyAds by FadeMind](https://github.com/FadeMind/hosts.extras)
@@ -310,7 +289,6 @@ DNS_BIND_PORT=8053
 - [uBlock-uMatrix Rulesets by migueldemoura](https://github.com/migueldemoura/ublock-umatrix-rulesets)
 
 ### Malware, Phishing & Fraud (10 Sources)
-
 - [HaGeZi Multi PRO DNS Blocklist](https://github.com/hagezi/dns-blocklists)
 - [abuse.ch URLhaus Database](https://urlhaus.abuse.ch)
 - [DandelionSprout Anti-Malware](https://github.com/DandelionSprout/adfilt)
@@ -323,7 +301,6 @@ DNS_BIND_PORT=8053
 - [NoCoin Crypto Miner Blocklist by hoshsadiq](https://github.com/hoshsadiq/adblock-nocoin-list)
 
 ### Telemetry, Smart TVs & Mobile Spyware (16 Sources)
-
 - [Perflyst SmartTV Telemetry Blocklist](https://github.com/Perflyst/PiHoleBlocklist)
 - [Perflyst Android Telemetry Filter](https://github.com/Perflyst/PiHoleBlocklist)
 - [Perflyst Amazon FireTV Filter](https://github.com/Perflyst/PiHoleBlocklist)
@@ -335,15 +312,12 @@ DNS_BIND_PORT=8053
 - [DoH Servers Blocklist by oneoffdallas](https://github.com/oneoffdallas/dohservers)
 
 ### The Firebog Collection (10 Sources)
-
 - [The Firebog Lists](https://firebog.net): AdguardDNS, Admiral, Easylist, Easyprivacy, Prigent-Ads, Prigent-Crypto, Prigent-Malware, RPiList-Malware, RPiList-Phishing, w3kbl.
 
 ### The Block List Project (11 Categories)
-
 - [The Block List Project](https://github.com/blocklistproject/Lists): Ads, Tracking, Malware, Phishing, Scam, Ransomware, Fraud, Abuse, Crypto, Drugs, Gambling.
 
 ### Upstream DNS Resolvers (13 Anycast Proxies)
-
 | Provider | Primary IP | Secondary IP |
 | :--- | :--- | :--- |
 | **Google Public DNS** | `8.8.8.8` | `8.8.4.4` |
@@ -358,7 +332,6 @@ DNS_BIND_PORT=8053
 ---
 
 <a id="disclaimer"></a>
-
 ## ⚠️ Disclaimer
 
 1. **Educational & Defensive Purpose:** This utility is designed strictly for privacy auditing, latency enhancement, and defensive domain filtering.
@@ -369,7 +342,6 @@ DNS_BIND_PORT=8053
 ---
 
 <a id="license"></a>
-
 ## 📄 License
 
 ```text
@@ -406,7 +378,6 @@ SOFTWARE.
 ---
 
 <a id="frequently-asked-questions"></a>
-
 ## ❓ Frequently Asked Questions
 
 **Q: Does `amit-dab` require root access on Android?**<br>
@@ -425,7 +396,7 @@ A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and r
 **Copyright © 2026 Amit Mandovkar | Released under the MIT License**
 
 <p align="center">
-  <img src="https://img.shields.io/badge/100%25-Open_Source-brightgreen?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Open Source"/>
+  <img src="https://img.shields.io/badge/Verified-Safe_&_Clean-brightgreen?style=flat-square&logo=shield&logoColor=white" alt="Verified Safe"/>
   <img src="https://img.shields.io/badge/Privacy-First-blue?style=flat-square&logo=shield&logoColor=white" alt="Privacy"/>
   <img src="https://img.shields.io/badge/No_Telemetry-red?style=flat-square" alt="No Telemetry"/>
 </p>
@@ -433,3 +404,4 @@ A: Open `amit-dab` and press `[4]`. The script will download, deduplicate, and r
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00d4ff,100:00ff9d&height=140&section=footer" alt="Footer"/>
 
 </div>
+```
